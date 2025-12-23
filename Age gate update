@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SafeChat – Age Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="centered">
+  <div class="card">
+    <h1>SafeChat</h1>
+    <p>You must be at least 11 years old to join.</p>
+
+    <label for="ageInput">Enter your age:</label>
+    <input type="number" id="ageInput" min="1" max="120" />
+
+    <button id="enterBtn">Enter chat</button>
+    <p id="error" class="error"></p>
+  </div>
+
+  <script>
+    const btn = document.getElementById('enterBtn');
+    const ageInput = document.getElementById('ageInput');
+    const error = document.getElementById('error');
+
+    btn.addEventListener('click', () => {
+      const age = Number(ageInput.value);
+
+      if (!age) {
+        error.textContent = 'Please enter your age.';
+        return;
+      }
+
+      if (age < 11) {
+        error.textContent = 'You must be 11 or older to join.';
+        return;
+      }
+
+      sessionStorage.setItem('ageOK', 'true');
+      window.location.href = 'chat.html';
+    });
+  </script>
+</body>
+</html>
